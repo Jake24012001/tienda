@@ -1,0 +1,36 @@
+<h2>Carrito</h2>
+<ng-container *ngIf="items$ | async as items; else vacio">
+    <table *ngIf="items.length; else vacio">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Cant.</th>
+                <th>Subtotal</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let it of items">
+                <td>{{ it.producto.nombre }}</td>
+                <td>{{ it.producto.precio | currency:'USD' }}</td>
+                <td>
+                    <input type="number" min="1" [value]="it.cantidad"
+                        (input)="cambiar(it.producto.id, $any($event.target).valueAsNumber)">
+                </td>
+                <td>{{ it.subtotal | currency:'USD' }}</td>
+                <td><button (click)="quitar(it.producto.id)">✕</button></td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="totales" *ngIf="items.length">
+        <strong>Total: {{ total | currency:'USD' }}</strong>
+        <div class="acciones">
+            <button (click)="vaciar()">Vaciar</button>
+            <button (click)="pagar()">Pagar</button>
+        </div>
+    </div>
+</ng-container>
+<ng-template #vacio>
+    <p>Tu carrito está vacío.</p>
+</ng-template>

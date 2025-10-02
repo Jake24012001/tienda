@@ -1,0 +1,25 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.card {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.title {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.price {
+    margin-bottom: 10px;
+}
+
+button {
+    cursor: pointer;
+}
